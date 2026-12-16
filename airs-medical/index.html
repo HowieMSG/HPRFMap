@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AIRS Medical · Northeast Target Map</title>
+<meta name="claude:search" content="An interactive account-based sales dashboard for MRI AI software in the Northeast US. It lists twenty imaging centers and health systems as cards with the executives, radiology leaders and IT contacts to reach, outreach status pickers, and a conservative ROI model driven by sliders. Also has an outreach list, a sortable ROI table and a three-wave territory plan; similar to a target account map or stakeholder cheat sheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
@@ -17,11 +18,17 @@
   --mono:'IBM Plex Mono',Menlo,Consolas,monospace;
   color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root{
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
   --bg:#0F151C;--card:#17202A;--ink:#E7EDF2;--muted:#9AA9B5;--line:#2B3744;
   --accent:#8EA2FF;--accent-soft:#1F2A52;
   --w1:#6FD7B2;--w1-bg:#143A2F;--w2:#F0C46A;--w2-bg:#3A2E15;--w3:#C8A8F0;--w3-bg:#2E2142;
   --you:#F0A0C2;--you-bg:#3D1F2C;--warn:#F3A58E;--warn-bg:#3D2219;color-scheme:dark}}
+:root[data-theme=dark]{
+  --bg:#0F151C;--card:#17202A;--ink:#E7EDF2;--muted:#9AA9B5;--line:#2B3744;
+  --accent:#8EA2FF;--accent-soft:#1F2A52;
+  --w1:#6FD7B2;--w1-bg:#143A2F;--w2:#F0C46A;--w2-bg:#3A2E15;--w3:#C8A8F0;--w3-bg:#2E2142;
+  --you:#F0A0C2;--you-bg:#3D1F2C;--warn:#F3A58E;--warn-bg:#3D2219;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--body)}
 .wrap{max-width:1240px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left)) 56px}
@@ -142,7 +149,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 
 <section id="v-cards"><div class="grid" id="grid"></div></section>
 <section id="v-people" hidden>
-<div class="row" style="margin-top:14px"><span class="note">Status is saved in this browser only.</span><button class="btn" id="csv" style="margin-left:auto">Download CSV</button></div>
+<div class="row" style="margin-top:14px"><span class="note">Status is saved in this browser only.</span><button class="btn" id="csv" style="margin-left:auto">Copy as CSV</button></div>
 <table><thead><tr><th>Account</th><th>Role</th><th>Name</th><th>Title</th><th>Status</th></tr></thead><tbody id="ptbody"></tbody></table>
 </section>
 <section id="v-table" hidden>
@@ -341,9 +348,12 @@ $('csv').addEventListener('click',()=>{
   const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
   let out='Account,Wave,State,Role,Name,Title,Confirm,You know,Status,LinkedIn search\n';
   A.forEach(a=>a.p.filter(isPerson).forEach(p=>{out+=[a.n,a.wv,a.st,p[0],p[2],p[1],p[3]==='c'?'yes':'',p[3]==='k'?'yes':'',S[a.id+'|'+p[2]]||STATUS[0],li(p,a)].map(q).join(',')+'\n'}));
-  const url=URL.createObjectURL(new Blob([out],{type:'text/csv'}));const x=document.createElement('a');x.href=url;x.download='AIRS-Northeast-outreach.csv';x.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  const b=$('csv'),done=t=>{b.textContent=t;setTimeout(()=>b.textContent='Copy as CSV',2000)};
+  const fallback=()=>{const ta=document.createElement('textarea');ta.value=out;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();done(ok?'Copied':'Copy failed')};
+  try{navigator.clipboard.writeText(out).then(()=>done('Copied — paste into Sheets or Excel'),fallback)}catch(e){fallback()}
 });
 bindSliders();render();
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
