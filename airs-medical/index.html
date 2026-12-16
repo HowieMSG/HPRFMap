@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AIRS Medical · Northeast Target Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#F3F5F7;--card:#FFFFFF;--ink:#14202B;--muted:#58646E;--line:#D9DFE4;
+  --accent:#2F4BD8;--accent-soft:#E6EAFC;
+  --w1:#0E7A5A;--w1-bg:#DDF2EA;--w2:#8A5A00;--w2-bg:#F6EBD3;--w3:#6B3FA0;--w3-bg:#EEE5F8;
+  --you:#B23A6B;--you-bg:#F9E3EC;--warn:#A33A1F;--warn-bg:#FBE6DF;
+  --display:'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif;
+  --body:'Source Sans 3','Segoe UI',Arial,sans-serif;
+  --mono:'IBM Plex Mono',Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0F151C;--card:#17202A;--ink:#E7EDF2;--muted:#9AA9B5;--line:#2B3744;
+  --accent:#8EA2FF;--accent-soft:#1F2A52;
+  --w1:#6FD7B2;--w1-bg:#143A2F;--w2:#F0C46A;--w2-bg:#3A2E15;--w3:#C8A8F0;--w3-bg:#2E2142;
+  --you:#F0A0C2;--you-bg:#3D1F2C;--warn:#F3A58E;--warn-bg:#3D2219;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--body)}
+.wrap{max-width:1240px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left)) 56px}
+h1{font:700 clamp(26px,4vw,38px)/1.1 var(--display);margin:0;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:6px 0 0;max-width:80ch}
+.finish{margin-top:16px;background:var(--ink);color:var(--bg);border-radius:12px;padding:14px 18px;display:grid;gap:4px}
+.finish b{font:700 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.finish span{font:600 18px/1.35 var(--display)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi .v{font:700 26px var(--display)}
+.kpi .l{color:var(--muted);font-size:14px}
+.model{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.model summary{font:700 16px var(--display);cursor:pointer}
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 22px;margin-top:10px}
+.sliders label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.sliders output{font:600 15px var(--body);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.note{font-size:13.5px;color:var(--muted)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 10px;border-bottom:1px solid var(--line);margin-top:12px;display:grid;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#q{flex:1 1 280px;font:inherit;font-size:17px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.chip,.tab{font:600 14px var(--body);padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true],.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.count{color:var(--muted);font-size:14px;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(370px,1fr));gap:16px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card.mine{box-shadow:0 0 0 2px var(--you) inset}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.card h2{font:700 20px/1.2 var(--display);margin:0}
+.where{color:var(--muted);font-size:14px}
+.tag{font:500 11.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:4px 7px;border-radius:6px;white-space:nowrap}
+.t1{color:var(--w1);background:var(--w1-bg)}.t2{color:var(--w2);background:var(--w2-bg)}.t3{color:var(--w3);background:var(--w3-bg)}
+.roi{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.roi div{background:var(--bg);border-radius:8px;padding:6px 4px}
+.roi b{display:block;font:700 16px var(--display)}
+.roi small{color:var(--muted);font-size:12px}
+.angle{background:var(--accent-soft);border-radius:8px;padding:8px 10px;font-size:15px}
+.angle b{color:var(--accent)}
+.play{font-size:14.5px;border-left:3px solid var(--accent);padding:2px 0 2px 10px}
+.comp{font-size:14px;background:var(--warn-bg);color:var(--ink);border-radius:8px;padding:6px 10px}
+.comp b{color:var(--warn)}
+.grp{font:600 12.5px var(--body);text-transform:uppercase;letter-spacing:.05em;color:var(--accent);border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
+.ppl{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.p{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;font-size:14.5px}
+.p .n{font-weight:600}
+.p .t{color:var(--muted);font-size:13.5px;grid-column:1}
+.p select{grid-row:1/3;grid-column:2;font:13px var(--body);padding:3px 4px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.p a{color:var(--accent);text-decoration:none;font-size:12.5px;margin-left:6px}
+.you{font:500 10.5px var(--mono);text-transform:uppercase;color:var(--you);background:var(--you-bg);padding:2px 5px;border-radius:5px;margin-left:6px}
+.star{color:var(--w2);font-weight:700;margin-left:2px}
+.src{font-size:12.5px;color:var(--muted)}
+.src a{color:var(--accent)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:16px;font-size:14.5px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font:600 13px var(--body);color:var(--muted);cursor:pointer;user-select:none;white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.waves{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:16px}
+.wave{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.wave h3{font:700 18px var(--display);margin:0 0 4px}
+.wave ol{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}
+.btn{font:600 14px var(--body);padding:7px 12px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:14px;color:var(--muted);font-size:13.5px}
+[hidden]{display:none!important}
+@media(max-width:440px){.grid{grid-template-columns:1fr}.roi{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>AIRS Medical · Northeast Target Map</h1>
+<p class="sub">Twenty MRI accounts I would work first as an AIRS Medical seller in the Northeast, the people who buy, champion and install SwiftMR at each, and a conservative ROI you can change with the sliders. Built Dec 16, 2026 for the interview with Lou Solomon.</p>
+<div class="finish"><b>The finish line</b><span>Three paid SwiftMR trials live and one signed Northeast reference by March 31, 2027, then stack the health systems on that proof.</span></div>
+</header>
+
+<div class="kpis" id="kpis"></div>
+
+<details class="model" open>
+<summary>ROI model (conservative by default; AIRS markets up to 50% faster scans)</summary>
+<div class="sliders">
+<label>Added MRIs per scanner per day <output id="o_x"></output><input type="range" id="x" min="0.5" max="6" step="0.5" value="1.5"></label>
+<label>Operating days per year <output id="o_d"></output><input type="range" id="d" min="250" max="360" step="10" value="290"></label>
+<label>Net revenue per exam, outpatient center <output id="o_rc"></output><input type="range" id="rc" min="200" max="700" step="25" value="350"></label>
+<label>Net revenue per exam, health system <output id="o_rh"></output><input type="range" id="rh" min="250" max="900" step="25" value="450"></label>
+<label>Contribution margin on added exams <output id="o_m"></output><input type="range" id="m" min="40" max="90" step="5" value="70"></label>
+<label>Subscription per scanner per year (placeholder) <output id="o_c"></output><input type="range" id="c" min="10000" max="80000" step="5000" value="35000"></label>
+</div>
+<p class="note">1.5 added exams a day is about a quarter of the AIRS headline: a 45-minute slot on a 12-hour day is about 16 exams; cutting the acquisition time by ~30% (SimonMed's early figure) frees room for ~3.5 more, and only half are counted as filled. Scanner counts are estimates from public location counts. The subscription price is a placeholder; replace it with AIRS pricing.</p>
+</details>
+
+<div class="bar">
+<div class="row">
+<input id="q" type="search" placeholder="Search an account, person or title (try “CFO”, “neuro”, “Lumexa”)" aria-label="Search">
+</div>
+<div class="row">
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" data-v="cards" aria-selected="true">Account cards</button>
+<button class="tab" role="tab" data-v="people" aria-selected="false">Outreach list</button>
+<button class="tab" role="tab" data-v="table" aria-selected="false">ROI table</button>
+<button class="tab" role="tab" data-v="plan" aria-selected="false">Wave plan</button>
+</div>
+</div>
+<div class="row" id="filters">
+<button class="chip" data-f="all" aria-pressed="true">All</button>
+<button class="chip" data-f="w1" aria-pressed="false">Wave 1</button>
+<button class="chip" data-f="w2" aria-pressed="false">Wave 2</button>
+<button class="chip" data-f="w3" aria-pressed="false">Wave 3</button>
+<button class="chip" data-f="mine" aria-pressed="false">My contacts</button>
+<button class="chip" data-f="NJ" aria-pressed="false">NJ</button>
+<button class="chip" data-f="NY" aria-pressed="false">NY</button>
+<button class="chip" data-f="PA" aria-pressed="false">PA</button>
+<button class="chip" data-f="NE" aria-pressed="false">New England</button>
+<span class="count" id="count"></span>
+</div>
+<div class="legend"><span><span class="tag t1">Wave 1</span> independents, days 1–90</span><span><span class="tag t2">Wave 2</span> regional systems, days 90–180</span><span><span class="tag t3">Wave 3</span> academic lighthouses, 6–12 months</span><span><span class="you">You know</span> your own relationship</span><span><span class="star">*</span> one source or dated, confirm before outreach</span></div>
+</div>
+
+<section id="v-cards"><div class="grid" id="grid"></div></section>
+<section id="v-people" hidden>
+<div class="row" style="margin-top:14px"><span class="note">Status is saved in this browser only.</span><button class="btn" id="csv" style="margin-left:auto">Download CSV</button></div>
+<table><thead><tr><th>Account</th><th>Role</th><th>Name</th><th>Title</th><th>Status</th></tr></thead><tbody id="ptbody"></tbody></table>
+</section>
+<section id="v-table" hidden>
+<table><thead><tr><th data-k="n">Account</th><th data-k="st">State</th><th data-k="wv">Wave</th><th class="num" data-k="s">Est. scanners</th><th class="num" data-k="ex">Added exams/yr</th><th class="num" data-k="rev">Added revenue/yr</th><th class="num" data-k="con">Contribution/yr</th><th class="num" data-k="roi">Return</th><th class="num" data-k="pb">Payback (mo)</th></tr></thead><tbody id="rtbody"></tbody></table>
+<p class="note">Click a column to sort.</p>
+</section>
+<section id="v-plan" hidden><div class="waves" id="waves"></div></section>
+
+<p class="note" style="margin-top:28px">Built December 16, 2026 from health system and practice leadership pages, press releases, Becker's Hospital Review, Radiology Business, AuntMinnie, DOTmed and job postings. Leaders change often; confirm titles before outreach. AIRS facts: FDA-cleared, vendor-neutral SwiftMR with up to 50% scan-time reduction; cleared in April 2026 to run on top of OEM deep-learning recon (a GE 3T brain went from 15 to 9 minutes); SimonMed chose it enterprise-wide in April 2026.</p>
+</div>
+
+<script>
+/* p entries: [group, title, name, flags]  flags: "k" = you know, "c" = confirm (one source / dated) */
+const A=[
+{id:"ami",n:"Atlantic Medical Imaging",w:"Southern and coastal NJ · 29 offices, 21 with MRI",st:"NJ",r:"NJ",type:"Independent",wv:1,s:24,hs:false,
+ a:"Mixed fleet (3T, wide-bore, upright, ambient) across 21 MRI sites fits a vendor-neutral tool. Also sells elective whole-body MRI, where minutes in the magnet set price and margin.",
+ play:"30-day trial on one 1.5T and one 3T; measure slots added and radiologist sign-off. Then price the whole fleet.",
+ p:[["Economic buyer","CEO","David Levi","c"],["Economic buyer","President","Doug Jones","c"],["Economic buyer","Chief Administrative Officer","Annie Bologno","c"],["Clinical champion","Medical Director","Stephen McManus, MD","c"],["Clinical champion","Chief, Division of Body Imaging","Tejas N. Patel, MD","c"],["Imaging operations","Chief MRI Technologist","Jennifer Della","c"]],
+ l:[["AMI MRI","https://www.atlanticmedicalimaging.com/radiology-services/mri/"],["AMI locations","https://atlanticmedicalimaging.com/locations"],["ZoomInfo leadership","https://www.zoominfo.com/executives/atlantic-medical-imaging-llc/10111847"],["Zippia","https://www.zippia.com/atlantic-medical-imaging-careers-1274778/executives"]]},
+{id:"urg",n:"University Radiology Group",w:"East Brunswick, NJ · 23 centers · 2.1M exams/yr",st:"NJ",r:"NJ",type:"Independent",wv:1,s:22,hs:false,
+ a:"New Jersey's largest radiology group (180+ radiologists) and the academic faculty at Rutgers RWJ. A win brings a validation partner and a path into RWJBarnabas and Hackensack Meridian hospitals it reads for.",
+ play:"Neuro and MSK reader study with the chairman (a neuroradiologist), then a centers rollout through the COO and CTO.",
+ comp:"Strategic Radiology, the coalition URG rejoined in 2025, offers members Subtle Medical's MRI suite. Ask early whether they use it.",
+ p:[["Economic buyer","Chief Executive Officer","Randy Gerstl, CPA"],["Economic buyer","Chairman of the Board (neuroradiologist)","Sandip Basak, MD"],["Clinical champion","President","Tejas Shinde, MD"],["Imaging operations","Chief Operating Officer","Robert P. Braun"],["IT and integration","Chief Technology Officer","Alberto Goldszal, PhD"]],
+ l:[["URG leadership","https://www.universityradiology.com/leadership"],["Radiology Business on SR","https://radiologybusiness.com/topics/healthcare-management/medical-practice-management/strategic-radiology-grows-over-2000-physicians-adding-states-largest-imaging-group"],["Subtle + Strategic Radiology","https://www.dotmed.com/news/story/64663"]]},
+{id:"shields",n:"Shields Health",w:"Quincy, MA · 35+ MRI locations in New England",st:"MA",r:"NE",type:"Independent + hospital JVs",wv:1,s:40,hs:false,
+ a:"New England's largest MRI network. It already sells AI-enabled MRI, but AI ran at about a third of its 37 MRI sites (Boston Globe) and its August 2026 GE deal adds ten new systems, leaving older and non-GE magnets without AI.",
+ play:"Lead with the April 2026 clearance: SwiftMR stacks on GE AIR Recon DL (15 to 9 min brain) and covers sequences and scanners GE does not. Pilot at two non-upgraded sites.",
+ comp:"GE HealthCare is the incumbent AI partner (AIR Recon DL since 2020, Sonic DL).",
+ p:[["Economic buyer","Chief Executive Officer","Thomas A. Shields"],["Economic buyer","President","Peter Ferrari"],["Economic buyer","Chief Financial Officer","Tisha Delmore"],["Imaging operations","VP of Imaging Operations (led AI integration)","Dianne Tripp"],["Clinical champion","Chief Medical Officer (MSK radiologist)","John J. Pan, MD"],["Clinical champion","Medical Director (protocol development)","Stephen Sweriduk, MD"],["IT and integration","Chief Information Officer","Gerald Greeley"],["Economic buyer","Chief Transformation, Compliance and Risk Officer","Christine Mavilia"]],
+ l:[["Shields leadership","https://shields.com/?p=244"],["GE + Shields, Aug 2026","https://www.gehealthcare.com/en/about/newsroom/press-releases/shields-health-and-ge-healthcare-expand-access-to-advanced-mri-technology-in-new-england"],["Boston Globe via Shields","https://shields.com/?p=1158"],["Dianne Tripp","https://shields.com/?p=7907"]]},
+{id:"sjra",n:"South Jersey Radiology + Larchmont (Lumexa Imaging)",w:"Voorhees and Mount Laurel, NJ · 16 SJRA locations",st:"NJ",r:"NJ",type:"Public (NASDAQ: LMRI)",wv:1,s:15,hs:false,
+ a:"Lumexa Imaging (formerly US Radiology Specialists) runs 185+ centers in 13 states and is now publicly traded, so EBITDA from existing magnets is the language that lands. SJRA is my home market.",
+ play:"Win SJRA locally with a trial and a CFO-grade case, then take it to Lumexa division leadership as a template for 185 centers.",
+ p:[["Economic buyer","CEO, Lumexa Imaging","Caitlin Zulla"],["Economic buyer","Chair of the Board, Lumexa (former GE HealthCare imaging CEO)","Lee Cooper"],["Imaging operations","Division President, Lumexa (confirm which covers NJ)","Jennifer Bibles"],["Imaging operations","Division President, Lumexa (confirm which covers NJ)","Rick Grodin"],["Clinical champion","Board director, Lumexa (radiologist and AI leader)","Matthew Lungren, MD"],["Clinical champion","SJRA physician leadership: find the practice president and MRI section chief","To identify",""]],
+ l:[["Lumexa leadership","https://www.lumexaimaging.com/?p=39"],["Becker's on Lumexa rebrand","https://www.beckershospitalreview.com/radiology/us-radiology-ceos-bold-rebrand-amid-big-growth/"],["SJRA size","https://beta.hirebase.org/company/lumexa-imaging/jobs/patient-services-representative-full-time-daytime-5409dee3"]]},
+{id:"princeton",n:"Princeton Radiology",w:"Princeton, NJ · 13 centers + Newtown, PA",st:"NJ",r:"NJ",type:"Independent",wv:1,s:10,hs:false,
+ a:"Growing independent: bought two centers from Radiology Partners in January 2026 and offers elective whole-body MRI, where faster protocols mean a lower price and more screening slots.",
+ play:"Start with whole-body and MSK protocols at one center; tie the win to the two newly acquired sites.",
+ p:[["Economic buyer","President","Jonathan Lebowitz, MD"],["Imaging operations","Chief Operating Officer","Marc Rothenberg","c"],["Clinical champion","Radiologist; Princeton Medical Center Foundation board","Gerard A. Compito, MD"]],
+ l:[["Princeton acquisition, Jan 2026","https://pulse2.com/princeton-radiology-acquires-rai-imaging-centers-in-hamilton-and-lawrenceville-new-jersey"],["CB Insights","https://www.cbinsights.com/company/princeton-radiology/people"],["Radiology Business","https://radiologybusiness.com/topics/healthcare-management/mergers-and-acquisitions/radiology-partners-sells-2-imaging-centers-new-jersey-private-practice"]]},
+{id:"jrad",n:"Jefferson Radiology",w:"East Hartford, CT · 10 centers · 600K exams/yr",st:"CT",r:"NE",type:"Radiology Partners affiliate",wv:1,s:9,hs:false,
+ a:"Connecticut's largest radiology group already markets shorter MRI exams, so the value is understood. It is short on radiologists (borrowing 70 from partner groups in 2026), which makes faster, cleaner scans a staffing argument too.",
+ play:"Find out which scan-time product runs today and compete on sequence coverage, image quality and price at renewal. Route contracting through Radiology Partners.",
+ comp:"Part of Radiology Partners, so a deal may need RP corporate sign-off.",
+ p:[["Economic buyer","President and CEO (as of 2022)","Ethan B. Foxman, MD","c"],["Economic buyer","SVP Clinical Technology Services, Radiology Partners","Jennifer Beaumont"],["Clinical champion","Chair of Radiology, Hartford Hospital (search open 2026)","Open role",""]],
+ l:[["Jefferson Radiology","https://jeffersonradiology.com/about/"],["Faster MRI release","https://prnewswire.com/news-releases/jefferson-radiology-implements-groundbreaking-mri-technology-to-reduce-exam-time-by-up-to-half-301826254.html"],["Interim radiologist roster 2026","https://jeffersonradiology.com/wp-content/uploads/2026/05/InterimRadiologistRoster_Final_JP_042026.pdf"],["Chair search","https://wittkieffer.com/positions/201380"],["Rad Partners team","https://www.radpartners.com/our-team"]]},
+{id:"hmh",n:"Hackensack Meridian Health",w:"Edison and Hackensack, NJ · 18 outpatient imaging sites",st:"NJ",r:"NJ",type:"Health system",wv:2,s:30,hs:true,
+ a:"New Jersey's largest network. Hospital rates make each added slot worth more, and a new Chief Digital Information Officer owns the AI strategy. CEO Garrett retires June 2027; new leaders review vendors.",
+ play:"Enter through the CDIO's AI program and the imaging service line with an outpatient wait-time pilot; University Radiology reads at Jersey Shore, a useful reference.",
+ p:[["Economic buyer","CEO (retiring June 2027)","Robert Garrett"],["Economic buyer","President, Financial Services, and CFO","Michael Allen"],["Economic buyer","COO; President, HMH Hospitals","Mark Sparta"],["IT and integration","Chief Digital Information Officer (leads AI strategy)","Joel Klein, MD"],["Clinical champion","Chair of Radiology, Hackensack UMC (2021)","George J. Ferrone, MD","c"]],
+ l:[["HMH leadership","https://www.hackensackmeridianhealth.org/en/about-us/leadership"],["HMH CDIO","https://www.hackensackmeridianhealth.org/en/news/2025/07/22/hmh-names-joel-klein-physician-and-technology-executive-as-chief-digital-information-officer"],["Ferrone","https://hmhmaestro.org/en/topics/leadership-announcements/2021/10/15/george-j-ferrone-md-appointed-chair-of-the-department-of-radiology-at-hackensack-university-medical"]]},
+{id:"jeff",n:"Jefferson Health (incl. Lehigh Valley)",w:"Philadelphia, South Jersey and Lehigh Valley · 14 hospitals, 19 imaging centers",st:"PA",r:"PA",type:"Health system",wv:2,s:45,hs:true,mine:true,
+ a:"Big, mixed fleet being standardized after the LVHN merger, plus a system-wide Sectra PACS rollout in 2026: the right moment to add vendor-neutral MRI AI into the same routing. Adam Flanders is your own relationship.",
+ play:"Use Flanders for an informatics intro to the chair; pitch SwiftMR alongside the Sectra migration so DICOM routing is set once.",
+ p:[["Economic buyer","President and CEO","Joseph Cacchione, MD"],["Economic buyer","Chief Business Officer (ex-MSK CFO)","Michael Harrington"],["Clinical champion","Chair of Radiology; Chief of Enterprise Radiology and Imaging","Elias Melhem, MD"],["Imaging operations","SVP, Enterprise Radiology and Imaging","Vijay M. Rao, MD","c"],["IT and integration","Vice Chair for Informatics (neuroradiology)","Adam E. Flanders, MD","k"]],
+ l:[["Jefferson Radiology dept.","https://www.jefferson.edu/academics/colleges-schools-institutes/skmc/departments/radiology.html"],["Chair posting: 14 hospitals, 19 centers","https://www.doccafe.com/job/physician/radiology-imaging/19195520/chair-of-the-department-of-radiology-at-thomas-jefferson-university-enterprise-clinical-leader-for-radiology-imaging-at-jeff"],["Sectra PACS 2026","https://careers.astro.org/job/radiologist/84927461/"],["Neuroradiology faculty","https://www.jefferson.edu/academics/colleges-schools-institutes/skmc/departments/radiology/divisions/neuroradiology/faculty.html"]]},
+{id:"mlh",n:"Main Line Health",w:"Radnor, PA · Lankenau, Bryn Mawr, Paoli, Riddle",st:"PA",r:"PA",type:"Health system",wv:2,s:10,hs:true,mine:true,
+ a:"Smaller fleet but your deepest relationships: EP leaders at Lankenau and Bryn Mawr can open the door. Its imaging page warns of slower results from the radiologist shortage, so cleaner, faster scans help.",
+ play:"Ask Rothman or Hillis for an intro to the CEO's office and to Radiology Associates of the Main Line, the group that reads there.",
+ p:[["Economic buyer","President and CEO (since 2025)","Ed Jimenez"],["Warm path","Medical Director, Cardiovascular Disease; EP, Lankenau Heart Group","Steven Rothman, MD","k"],["Warm path","Campus Chief of Medicine, Bryn Mawr Hospital","Matthew Hillis, MD","k"],["Clinical champion","Radiology Associates of the Main Line: find the president","To identify",""]],
+ l:[["MLH imaging","https://www.mainlinehealth.org/specialties/diagnostic-radiology"],["MLH new CEO","https://www.mainlinehealth.org/news/2025/03/04/ed-jimenez-named-main-line-health-president-and-ceo"]]},
+{id:"ahs",n:"Atlantic Health",w:"Morristown, NJ · six hospitals incl. CentraState",st:"NJ",r:"NJ",type:"Health system",wv:2,s:20,hs:true,
+ a:"Two radiology leadership seats were open in 2026 (VP Radiology posted July; CentraState chair), and the system already runs Aidoc. New leaders want quick, visible wins.",
+ play:"Reach the incoming VP Radiology in the first 90 days with an access and throughput pilot at Morristown or Overlook.",
+ p:[["Economic buyer","President and CEO","Saad Ehtisham"],["Economic buyer","EVP and CFO","David Nosacka","c"],["Imaging operations","VP Radiology (posted July 2026)","Open role",""],["Clinical champion","Chair of Radiology and Radiation Oncology, Overlook (2022)","Dr. Klein (first name to confirm)","c"]],
+ l:[["VP Radiology posting","https://careerlink.ahe.org/jobs/22394101/vp-radiology"],["CentraState chair search","https://career.siim.org/job/chair-department-of-radiology-atlantic-health-centrastate-medical-center/84473910/"],["Atlantic imaging and AI","https://ahs.atlantichealth.org/about-us/stay-connected/news/atlanticview-articles/2022/the-future-of-imaging-is-here.html"]]},
+{id:"rwjbh",n:"RWJBarnabas Health",w:"West Orange, NJ · hospital MRI suites",st:"NJ",r:"NJ",type:"Health system",wv:2,s:30,hs:true,
+ a:"Hospital-based MRI is the target; its outpatient JV (NJ Imaging Network) runs through RadNet, which builds its own AI. New radiology chairs at Jersey City (2026) and a chair search at Cooperman Barnabas mean fresh leaders.",
+ play:"Start at a hospital with a new chair, using University Radiology (which reads at RWJUH) as the reference.",
+ comp:"Outpatient sites run through RadNet (NJIN joint venture).",
+ p:[["Economic buyer","President and CEO","Mark Manigan"],["Economic buyer","EVP and CFO","Frank Pipas"],["Economic buyer","EVP, President Southern Region; CEO, RWJUH","Bill Arnold"],["IT and integration","EVP, Chief Information Officer","Robert T. Adamson"],["Clinical champion","Chair of Radiology, Jersey City Medical Center (Jan 2026)","Basil Hubbi, MD"],["Clinical champion","Chair of Radiology, Cooperman Barnabas (search open)","Open role",""]],
+ l:[["RWJBH leadership","https://www.rwjbh.org/why-rwjbarnabas-health-/leadership/"],["Hubbi appointment","https://www.rwjbh.org/blog/2026/january/welcoming-basil-hubbi-md-as-chair-of-radiology-a/"],["CBMC chair search","https://www.rwjbh.org/careers/physician-careers/career-opportunities/details/?Job=1159259"],["NJIN is a RadNet JV","https://rwjbh.org/our-locations/outpatient-rehab-center/new-jersey-imaging-network-njin-of-bayonne"]]},
+{id:"geis",n:"Geisinger",w:"Danville, PA · 10 hospital campuses",st:"PA",r:"PA",type:"Health system",wv:2,s:25,hs:true,
+ a:"Rural Pennsylvania with long drives and older magnets: faster scans mean access without new capex. A VP Radiology role was posted in August 2026, and the chair built his name on scheduling efficiency.",
+ play:"Pitch access and legacy-scanner modernization to Dr. Collins and the new VP Radiology.",
+ p:[["Economic buyer","President and CEO","Terry Gilliland, MD"],["Economic buyer","EVP and CFO","Matt Huff"],["Clinical champion","Chair of Radiology","Scotty Collins, MD"],["Imaging operations","VP Radiology (posted Aug 2026)","Open role",""]],
+ l:[["Collins named chair","https://www.geisinger.org/about-geisinger/news-and-media/news-releases/2024/11/22/15/48/geisinger-names-scotty-collins-md-new-chair-of-radiology"],["VP Radiology posting","https://jobs.geisinger.org/job/danville/vp-radiology/12064/99675324992"]]},
+{id:"nw",n:"Northwell Health",w:"New Hyde Park, NY · New York's largest system",st:"NY",r:"NY",type:"Academic system",wv:3,s:60,hs:true,
+ a:"Joined Aidoc's Diagnostic AI Consortium (Aug 2026) to attack diagnostic capacity, so access is a board topic. Lenox Hill radiology is expanding into the Goldman pavilion in 2026.",
+ play:"Pilot at one outpatient hub, measured on Northwell's own access metrics; bring the Imaging Services leader and the Lenox Hill chair.",
+ p:[["Economic buyer","President and CEO","John D'Angelo, MD"],["Economic buyer","EVP and CFO","Michele Cusack"],["Imaging operations","SVP and Executive Director, Imaging Services","Jesse Chusid, MD","c"],["Clinical champion","Chair of Radiology, Zucker School of Medicine; SVP, Central Region","Jason Naidich, MD","c"],["Clinical champion","Chair of Radiology, Lenox Hill Hospital","Daniel Walz, MD"]],
+ l:[["Becker's: Naidich and Chusid","https://www.beckershospitalreview.com/hospital-executive-moves/northwell-health-makes-3-additions-to-leadership-team.html"],["Walz at Lenox Hill","https://www.beckershospitalreview.com/radiology/northwell-hospital-appoints-new-radiology-chair"],["Aidoc consortium","https://vitals.sutterhealth.org/twelve-u-s-health-systems-and-aidoc-unite-to-confront-americas-diagnostic-capacity-crisis/"]]},
+{id:"msh",n:"Mount Sinai Health System",w:"New York, NY",st:"NY",r:"NY",type:"Academic system",wv:3,s:40,hs:true,
+ a:"Also in the Aidoc consortium. The site chair at West and Morningside is a professor of AI and Human Health, a natural clinical champion for AI recon.",
+ play:"Co-publication on scan-time reduction with Dr. Kagen, then an outpatient throughput pilot.",
+ p:[["Economic buyer","CEO","Brendan Carr, MD"],["Economic buyer","EVP and CFO","Vincent Tammaro"],["Clinical champion","System Chair, Diagnostic, Molecular and Interventional Radiology","Neil M. Rofsky, MD"],["Clinical champion","Executive Vice Chairman, Radiology","Robert A. Lookstein, MD"],["Clinical champion","Site Chair, Mount Sinai West and Morningside; Professor of AI","Alexander C. Kagen, MD"]],
+ l:[["Rofsky","https://profiles.mountsinai.org/neil-m-rofsky"],["Kagen","https://profiles.icahn.mssm.edu/alexander-c-kagen"],["Lookstein","https://www.sirweb.org/ir-quarterly/authors-and-contributors/robert-a-lookstein-md-fsir/"],["Mount Sinai leadership","https://www.mountsinai.org/about/executive-leadership"]]},
+{id:"nyu",n:"NYU Langone Health",w:"New York, NY",st:"NY",r:"NY",type:"Academic system",wv:3,s:45,hs:true,
+ a:"Home of fastMRI, the public AI-recon challenge AIRS won in 2019 and 2020. Credibility is built in, but the innovation chief also advises Ezra, a whole-body MRI competitor with its own AI.",
+ play:"Open with the fastMRI story to the outpatient operations vice chair; position SwiftMR as the commercial, vendor-neutral version at scale.",
+ comp:"Daniel Sodickson is Ezra's chief scientific advisor; Ezra runs its own FDA-cleared fast-scan AI.",
+ p:[["Economic buyer","CEO and Dean","Alec Kimmelman, MD, PhD"],["Economic buyer","CFO","Joseph Lhota"],["Clinical champion","Chair of Radiology (name to confirm)","To identify",""],["Imaging operations","Executive Vice-Chair, Operations and Quality and Safety","Leon D. Rybak, MD","c"],["Imaging operations","Vice-Chair, Outpatient Operations and Analytics","Gregory Chang, MD, MBA","c"],["Clinical champion","Chief of Innovation, Radiology (fastMRI)","Daniel K. Sodickson, MD, PhD","c"]],
+ l:[["NYU radiology leadership","https://med.nyu.edu/radiology/about-nyu-langone-radiology/our-team"],["AIRS fastMRI wins","https://jobs.workable.com/jobs/11cd83f5-4331-4683-a64f-d584cedaacb8.md"],["Sodickson at Ezra","https://www.healthcareittoday.com/2025/05/12/function-health-acquires-ezra-introduces-499-full-body-mri-scan/"]]},
+{id:"msk",n:"Memorial Sloan Kettering",w:"New York, NY · plus MSK Monmouth (NJ) and regional sites",st:"NY",r:"NY",type:"Cancer center",wv:3,s:35,hs:true,mine:true,
+ a:"You sold MSK its imaging research system and know radiology informatics. Oncology patients get repeat MRIs, so shorter, more comfortable exams matter. The clinical operations vice chair also runs the regional network.",
+ play:"Swinburne for a technical evaluation; LaGratta for a regional-site pilot (MSK Monmouth is in your NJ territory).",
+ p:[["Economic buyer","President and CEO","Selwyn Vickers, MD"],["Economic buyer","EVP and CFO","Steve Glass"],["IT and integration","EVP, Chief Digital Officer","Shakeeb Akhter"],["Clinical champion","Chair, Department of Radiology","Lawrence H. Schwartz, MD"],["Imaging operations","Vice Chair, Clinical Operations and Regional Care Network","Maria LaGratta, MD"],["IT and integration","Director of Radiology Informatics; Head, Neuroradiology AI","Nathaniel Swinburne, MD","k"]],
+ l:[["MSK radiology faculty","https://www.mskcc.org/departments/radiology/faculty"],["MSK chairs","https://mskcc.org/about/leadership/executive-leadership/program-and-department-chairs"],["MSK leadership","https://www.mskcc.org/about/leadership/our-leadership"]]},
+{id:"penn",n:"Penn Medicine",w:"Philadelphia, PA · plus Penn Radiology Cherry Hill (NJ)",st:"PA",r:"PA",type:"Academic system",wv:3,s:40,hs:true,mine:true,
+ a:"New chair (2025) is unifying \"One Penn Medicine Radiology\" across the region and grew imaging volume at Ohio State. Your Penn relationships give a warm start.",
+ play:"Pitch SwiftMR as one vendor-neutral layer across the unified fleet; start at Penn Radiology Cherry Hill, near you.",
+ p:[["Economic buyer","CEO, University of Pennsylvania Health System","Kevin Mahoney"],["Economic buyer","EVP and CFO","Julia Puchtler"],["Clinical champion","Chair of Radiology","Pari V. Pandharipande, MD, MPH"],["Imaging operations","Executive Vice Chair; Vice Chair, Clinical Operations","S. William Stavropoulos, MD"],["IT and integration","SVP, Data and Technology Solutions (former radiology chair)","Mitchell Schnall, MD, PhD"]],
+ l:[["Penn chair named","https://www.pennmedicine.org/news/penn-medicine-names-pari-v-pandharipande-chair-of-radiology"],["Penn radiology leadership","https://www3.pennmedicine.org/departments-and-centers/department-of-radiology/faculty-and-staff/leadership"],["Schnall role","https://www.pennmedicine.org/news/mitchell-schnall-md-phd-appointed-as-senior-vp-for-data-and-technology-solutions"],["From X-rays to AI, Nov 2026","https://www.pennmedicine.org/news/from-the-first-x-rays-to-ai"]]},
+{id:"chop",n:"Children's Hospital of Philadelphia",w:"Philadelphia, PA",st:"PA",r:"PA",type:"Pediatric academic",wv:3,s:15,hs:true,mine:true,
+ a:"In children, shorter scans can mean less sedation and fewer repeats from motion, a patient-safety story beyond throughput. New CEO since October 2026, and an endowed chair for AI in pediatric radiology.",
+ play:"Lead with sedation and motion with Dr. Sotardi's AI program; use your CHOP research-imaging history for the intro.",
+ p:[["Economic buyer","President and CEO (since Oct 1, 2026)","Joseph Mitchell, MD"],["Economic buyer","EVP and CFO","Sophia G. Holder","c"],["Clinical champion","Chair of Radiology; Radiologist-in-Chief","Kassa Darge, MD, PhD"],["Clinical champion","Endowed Chair of AI in Pediatric Radiology","Susan Sotardi, MD"]],
+ l:[["CHOP CEO transition","https://www.chop.edu/news/chop-announces-ceo-transition-marking-new-chapter-170-year-legacy"],["CHOP radiology team","https://www.research.chop.edu/radiology/team"],["Sotardi","https://www.med.upenn.edu/apps/faculty/index.php/g275/p9147412"],["CHOP CFO","https://www.chop.edu/news/children-s-hospital-philadelphia-appoints-sophia-g-holder-new-executive-vice-president-and-cfo"]]},
+{id:"ynhh",n:"Yale New Haven Health",w:"New Haven, CT · five hospitals",st:"CT",r:"NE",type:"Academic system",wv:3,s:30,hs:true,
+ a:"A $197M operating loss in fiscal 2025, a new CFO (April 2026), a new CEO arriving Feb 2027, and a June 2026 deal with Rad AI: efficiency without capex, from a system already buying radiology AI.",
+ play:"Get to Dr. Whitlow (who ran a large multi-state imaging network at Advocate/Wake Forest) and frame the CFO case for the incoming CEO's first 100 days.",
+ p:[["Economic buyer","Incoming CEO (from Feb 1, 2027)","Thomas Jackiewicz"],["Economic buyer","Acting CEO; President","Pamela Sutton-Wallace"],["Economic buyer","Chief Financial Officer (since Apr 2026)","Arnim Dontes"],["Economic buyer","EVP and Chief Clinical Officer (Sept 2026)","Daniel del Portal, MD"],["Clinical champion","Radiologist-in-Chief; Chair, Radiology and Biomedical Imaging","Christopher Whitlow, MD, PhD"]],
+ l:[["Whitlow","https://medicine.yale.edu/news-article/christopher-whitlow-on-the-research-practice-creativity-of-radiology/"],["New CFO; FY25 loss","https://www.beckershospitalreview.com/hospital-executive-moves/yale-new-haven-health-taps-cfo/"],["Incoming CEO","https://www.beckershospitalreview.com/hospital-executive-moves/yale-new-haven-health-taps-uchicago-medicine-leader-as-next-ceo/"],["Rad AI deal","https://radai.com/news/yale-new-haven-health-modernizes-legacy-radiology-infrastructure-with-rad-ai"]]},
+{id:"mgb",n:"Mass General Brigham",w:"Boston, MA",st:"MA",r:"NE",type:"Academic system",wv:3,s:60,hs:true,
+ a:"The largest radiology department in the region (1,100+ faculty and trainees) with a system chair search posted in 2026. A transition is the moment to set the enterprise MRI AI standard.",
+ play:"Start with the deputy chair who runs integrated radiology research; time the enterprise pitch to the new chair.",
+ p:[["Economic buyer","President and CEO","Anne Klibanski, MD"],["Economic buyer","CFO and Treasurer","Niyum Gandhi"],["IT and integration","Chief Information and Digital Officer","Jane Moran"],["Clinical champion","Chair of Radiology, MGB (chair search posted 2026)","James A. Brink, MD"],["Clinical champion","Deputy Chair of Radiology, MGH; Director, integrated radiology research","Michael Gee, MD, PhD","c"]],
+ l:[["Brink","https://www.massgeneralbrigham.org/en/about/leadership/james-brink"],["Chair search 2026","https://ultrasoundjobs.ardms.org/jobs/discipline/executive"],["RSNA on Dr. Gee","https://www.rsna.org/media/press/2026/2697"],["MGB leadership","https://www.massgeneralbrigham.org/en/about/leadership"]]}
+];
+const ORDER=["ami","urg","shields","sjra","princeton","jrad","hmh","jeff","mlh","ahs","rwjbh","geis","nw","msh","nyu","msk","penn","chop","ynhh","mgb"];
+A.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
+const STATUS=["Not started","Researching","Intro requested","Reached out","Meeting set","Champion","Not a fit"];
+const $=id=>document.getElementById(id);
+let S={};try{S=JSON.parse(localStorage.getItem('airsStatus')||'{}')}catch(e){}
+function saveS(){try{localStorage.setItem('airsStatus',JSON.stringify(S))}catch(e){}}
+const P={x:1.5,d:290,rc:350,rh:450,m:70,c:35000};
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function money(v){return v>=1e6?'$'+(v/1e6).toFixed(v>=1e7?1:2)+'M':'$'+Math.round(v/1e3)+'K'}
+function calc(a){const ex=a.s*P.x*P.d,rev=ex*(a.hs?P.rh:P.rc),con=rev*P.m/100,cost=a.s*P.c;return{ex,rev,con,cost,roi:con/cost,pb:cost/(con/12)}}
+function isPerson(p){return p[2]!=="Open role"&&p[2]!=="To identify"}
+function li(p,a){return 'https://www.linkedin.com/search/results/people/?keywords='+encodeURIComponent(p[2].replace(/,.*$/,'')+' '+a.n.replace(/\(.*\)/,''))}
+let filter='all',view='cards',sortK='rev',sortDir=-1;
+function match(a,terms){
+  if(filter==='w1'&&a.wv!==1)return false;if(filter==='w2'&&a.wv!==2)return false;if(filter==='w3'&&a.wv!==3)return false;
+  if(filter==='mine'&&!a.mine)return false;if(['NJ','NY','PA','NE'].includes(filter)&&a.r!==filter)return false;
+  const hay=(a.n+' '+a.w+' '+a.type+' '+a.a+' '+a.play+' '+(a.comp||'')+' '+a.p.map(p=>p.join(' ')).join(' ')).toLowerCase();
+  return terms.every(t=>hay.includes(t));
+}
+function kpis(){
+  let s=0,rev=0,con=0,cost=0,ppl=0;A.forEach(a=>{const r=calc(a);s+=a.s;rev+=r.rev;con+=r.con;cost+=r.cost;ppl+=a.p.filter(isPerson).length});
+  $('kpis').innerHTML=[[A.length,'target accounts'],[s,'MRI scanners (est.)'],[money(rev),'added revenue a year'],[money(con),'added contribution a year'],[(con/cost).toFixed(1)+'x','return on subscription'],[ppl,'named people to reach']].map(k=>`<div class="kpi"><div class="v">${k[0]}</div><div class="l">${k[1]}</div></div>`).join('');
+}
+function selectFor(key){return `<select data-key="${esc(key)}" aria-label="Outreach status">${STATUS.map(s=>`<option${(S[key]||STATUS[0])===s?' selected':''}>${s}</option>`).join('')}</select>`}
+function cards(terms){
+  const g=$('grid');g.innerHTML='';let n=0;
+  A.forEach(a=>{if(!match(a,terms))return;n++;const r=calc(a);
+    const groups={};a.p.forEach(p=>{(groups[p[0]]=groups[p[0]]||[]).push(p)});
+    const order=["Economic buyer","Imaging operations","Clinical champion","IT and integration","Warm path"];
+    const ppl=order.filter(k=>groups[k]).map(k=>`<div class="grp">${k}</div><ul class="ppl">${groups[k].map(p=>{const key=a.id+'|'+p[2];return `<li class="p"><span><span class="n">${esc(p[2])}</span>${p[3]==='c'?'<span class="star" title="One source or dated; confirm">*</span>':''}${p[3]==='k'?'<span class="you">You know</span>':''}${isPerson(p)?`<a href="${li(p,a)}" target="_blank" rel="noopener">LinkedIn search</a>`:''}</span><span class="t">${esc(p[1])}</span>${isPerson(p)?selectFor(key):''}</li>`}).join('')}</ul>`).join('');
+    const el=document.createElement('article');el.className='card'+(a.mine?' mine':'');
+    el.innerHTML=`<div class="top"><div><h2>${esc(a.n)}</h2><div class="where">${esc(a.w)} · ${esc(a.type)}</div></div><span class="tag t${a.wv}">Wave ${a.wv}</span></div>
+<div class="roi"><div><b>${a.s}</b><small>scanners (est.)</small></div><div><b>${money(r.rev)}</b><small>added revenue/yr</small></div><div><b>${r.roi.toFixed(1)}x</b><small>return</small></div><div><b>${r.pb.toFixed(1)}</b><small>months payback</small></div></div>
+<div class="angle"><b>Why now:</b> ${esc(a.a)}</div><div class="play"><b>First move:</b> ${esc(a.play)}</div>${a.comp?`<div class="comp"><b>Watch:</b> ${esc(a.comp)}</div>`:''}${ppl}
+<div class="src">Sources: ${a.l.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join(' · ')}</div>`;
+    g.appendChild(el)});
+  return n;
+}
+function people(terms){
+  const b=$('ptbody');let rows='',n=0;
+  A.forEach(a=>{if(!match(a,terms))return;n++;a.p.filter(isPerson).forEach(p=>{const key=a.id+'|'+p[2];rows+=`<tr><td>${esc(a.n)}</td><td>${esc(p[0])}</td><td><b>${esc(p[2])}</b>${p[3]==='k'?'<span class="you">You know</span>':''}${p[3]==='c'?'<span class="star">*</span>':''}<br><a href="${li(p,a)}" target="_blank" rel="noopener" style="font-size:12.5px;color:var(--accent)">LinkedIn search</a></td><td>${esc(p[1])}</td><td>${selectFor(key)}</td></tr>`})});
+  b.innerHTML=rows;return n;
+}
+function table(terms){
+  const rows=A.filter(a=>match(a,terms)).map(a=>({a,...calc(a),n:a.n,st:a.st,wv:a.wv,s:a.s}));
+  rows.sort((x,y)=>(x[sortK]>y[sortK]?1:x[sortK]<y[sortK]?-1:0)*sortDir);
+  let t={s:0,ex:0,rev:0,con:0,cost:0};rows.forEach(r=>{t.s+=r.s;t.ex+=r.ex;t.rev+=r.rev;t.con+=r.con;t.cost+=r.cost});
+  $('rtbody').innerHTML=rows.map(r=>`<tr><td>${esc(r.n)}</td><td>${r.st}</td><td>${r.wv}</td><td class="num">${r.s}</td><td class="num">${Math.round(r.ex).toLocaleString()}</td><td class="num">${money(r.rev)}</td><td class="num">${money(r.con)}</td><td class="num">${r.roi.toFixed(1)}x</td><td class="num">${r.pb.toFixed(1)}</td></tr>`).join('')+
+  (rows.length?`<tr><td><b>Total</b></td><td></td><td></td><td class="num"><b>${t.s}</b></td><td class="num"><b>${Math.round(t.ex).toLocaleString()}</b></td><td class="num"><b>${money(t.rev)}</b></td><td class="num"><b>${money(t.con)}</b></td><td class="num"><b>${(t.con/t.cost).toFixed(1)}x</b></td><td class="num"><b>${(t.cost/(t.con/12)).toFixed(1)}</b></td></tr>`:'');
+  return rows.length;
+}
+function plan(){
+  const W=[[1,"Wave 1 · Days 1–90 · Independents","Fast decisions, owners who feel throughput. Goal: three 30-day trials live and one signed reference by March 31, 2027."],
+           [2,"Wave 2 · Days 90–180 · Regional systems","Bring the Wave 1 data to systems with new leaders or open radiology seats. Goal: two system pilots."],
+           [3,"Wave 3 · Months 6–12 · Academic lighthouses","Co-publish and pilot with academic champions; time pitches to leadership changes. Goal: one enterprise deal in motion."]];
+  $('waves').innerHTML=W.map(w=>{const list=A.filter(a=>a.wv===w[0]);let rev=0;list.forEach(a=>rev+=calc(a).rev);
+    return `<div class="wave"><span class="tag t${w[0]}">Wave ${w[0]}</span><h3>${w[1]}</h3><p class="note">${w[2]} Added revenue at current settings: <b>${money(rev)}</b> a year.</p><ol>${list.map(a=>`<li><b>${esc(a.n)}</b> — ${esc(a.play)}</li>`).join('')}</ol></div>`}).join('');
+}
+function render(){
+  const terms=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  kpis();let n=0;
+  ['cards','people','table','plan'].forEach(v=>$('v-'+v).hidden=v!==view);
+  if(view==='cards')n=cards(terms);else if(view==='people')n=people(terms);else if(view==='table')n=table(terms);else{plan();n=A.length}
+  $('count').textContent=n+' of '+A.length+' accounts';
+}
+function bindSliders(){
+  const fmt={x:v=>v+' a day',d:v=>v+' days',rc:v=>'$'+v,rh:v=>'$'+v,m:v=>v+'%',c:v=>'$'+(v/1000)+'K'};
+  Object.keys(P).forEach(k=>{const el=$(k),o=$('o_'+k);const set=()=>{P[k]=+el.value;o.textContent=fmt[k](el.value);render()};el.addEventListener('input',set);o.textContent=fmt[k](el.value)});
+}
+document.addEventListener('change',e=>{if(e.target.matches('select[data-key]')){S[e.target.dataset.key]=e.target.value;saveS();if(view==='people')return;document.querySelectorAll(`select[data-key="${CSS.escape(e.target.dataset.key)}"]`).forEach(s=>s.value=e.target.value)}});
+document.querySelectorAll('#filters .chip').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;document.querySelectorAll('#filters .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));render()}));
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.v;document.querySelectorAll('.tab').forEach(c=>c.setAttribute('aria-selected',c===b));render()}));
+document.querySelectorAll('#v-table th').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.k;if(sortK===k)sortDir*=-1;else{sortK=k;sortDir=(k==='n'||k==='st')?1:-1}render()}));
+$('q').addEventListener('input',render);
+$('csv').addEventListener('click',()=>{
+  const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  let out='Account,Wave,State,Role,Name,Title,Confirm,You know,Status,LinkedIn search\n';
+  A.forEach(a=>a.p.filter(isPerson).forEach(p=>{out+=[a.n,a.wv,a.st,p[0],p[2],p[1],p[3]==='c'?'yes':'',p[3]==='k'?'yes':'',S[a.id+'|'+p[2]]||STATUS[0],li(p,a)].map(q).join(',')+'\n'}));
+  const url=URL.createObjectURL(new Blob([out],{type:'text/csv'}));const x=document.createElement('a');x.href=url;x.download='AIRS-Northeast-outreach.csv';x.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+bindSliders();render();
+</script>
+</body>
+</html>
